@@ -70,3 +70,23 @@ In the code, this is where the helper function ```calc_penalties``` comes into p
 penalties = calc_penalties(data, vectors, t)
 ```
 
+Here is the function:
+
+```python
+def calc_penalties(data, vectors, index):
+    vec = vectors[:, index] #Grab the relevant vector
+    penalties = np.zeros_like(np.dot(data, vectors[:, 0])) #Create a vector of zeros in the shape of an eigenvector
+    
+    #Cycle through the eigenvectors that come BEFORE the relevant eigenvector and calculate the parallel-ness between the two.
+    #This penalty is aggregated into the penalties vector.
+
+    for i in range(index): 
+
+        result = np.dot(data, vectors[:, i])
+        penalties += (np.dot(np.dot(data, vec), result) /
+         np.dot(result, result)
+        ) * result
+    
+    #Return the penalties vector
+    return penalties 
+```
