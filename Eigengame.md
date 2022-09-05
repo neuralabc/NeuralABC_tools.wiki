@@ -110,7 +110,7 @@ vectors[:, t] = vectors[:, t] / np.linalg.norm(vectors[:, t])
 These lines of code are mirrored by the following lines of pseudocode in the paper:
 ![](https://i.imgur.com/YGlkxiR.png)
 
-That concludes a single iteration for a single eigenvector. By default the function will run 100 iterations for each eigenvector, but for our purposes 10 will yield sufficiently accurate eigenvectors. 
+That concludes a single iteration for a single eigenvector. By default the function will run 100 iterations for each eigenvector.
 
 After the nested for loop finishes, the transpose of our eigenvector matrix is returned:
 ```python
