@@ -33,7 +33,6 @@ def __processor_procedure(processor_index, ranges, f):
     __processed = {}
     
     for index in ranges[processor_index]:
-        #Process the data by running it through the f() function
         _out = f(data[index])
         __processed[index] = _out
 
@@ -42,14 +41,11 @@ def __processor_procedure(processor_index, ranges, f):
 
 
 def Parallelize(data, f, num_cores=None):
-    
-    
     num_subjects = len(data)
-    if(num_cores == None): #If the number of cores in unspecified, get the maximum number of cores available
+    if(num_cores == None): 
         num_cores = multiprocessing.cpu_count()
     
     num_cores = min(num_cores, num_subjects, multiprocessing.cpu_count())
-    
     
     cores_to_use = num_cores - 1
     range_dict = {}
