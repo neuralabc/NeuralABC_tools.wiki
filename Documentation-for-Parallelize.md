@@ -41,6 +41,7 @@ def __processor_procedure(processor_index, ranges, f):
 
 
 def Parallelize(data, f, num_cores=None):
+
     num_subjects = len(data)
     if(num_cores == None): 
         num_cores = multiprocessing.cpu_count()
