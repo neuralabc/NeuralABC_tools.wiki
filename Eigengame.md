@@ -90,3 +90,5 @@ def calc_penalties(data, vectors, index):
     #Return the penalties vector
     return penalties 
 ```
+
+With respect to the paper, here is the associated line: ![](https://i.imgur.com/sFsj1qd.png)
