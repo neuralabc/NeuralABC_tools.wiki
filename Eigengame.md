@@ -91,4 +91,20 @@ def calc_penalties(data, vectors, index):
     return penalties 
 ```
 
-With respect to the paper, here is the associated line: ![](https://i.imgur.com/sFsj1qd.png)
+With respect to the paper, here is the associated line: 
+![](https://i.imgur.com/sFsj1qd.png)
+
+
+We then take the difference between ```rewards``` and ```penalties```, matrix-multiply it with our data, then store it in the ```delta_v``` vector. This vector points toward the direction that we want to update our eigenvector in!
+
+```python
+delta_v = 2*np.dot(data.T, rewards - penalties)```
+
+We then add this update vector times a learning rate constant to our eigenvector. We then normalize our eigenvector to maintain a length of 1.
+```python
+vectors[:, t] = vectors[:, t] + learning_rate * delta_v
+vectors[:, t] = vectors[:, t] / np.linalg.norm(vectors[:, t])
+```
+
+These lines of code are mirrored by the following lines of pseudocode in the paper:
+![](https://i.imgur.com/YGlkxiR.png)
