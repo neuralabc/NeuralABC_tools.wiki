@@ -85,7 +85,16 @@ The main function ```Parallelize()``` takes three arguments, one of them optiona
 
 ```f``` which is a function that takes in a single item from ```data``` and returns a processed version of it. 
 
-```num_cores``` which is an optional parameter specifying how many cores to use. If none is specified, or if it exceeds the number of existing cores, the function defaults to max{number of cores on the machine, length of data}
+```num_cores``` which is an optional parameter specifying how many cores to use. If none is specified, or if it exceeds the number of existing cores, the function defaults to min{number of cores on the machine, length of data}
 
+The first step is to determine how many cores to use if none was given:
+```
+num_subjects = len(data)
+if(num_cores == None): #If the number of cores in unspecified, get the maximum number of cores available
+num_cores = multiprocessing.cpu_count()
+    
+#The number of cores we use cannot exceed the number of subjects there are
+num_cores = min(num_cores, num_subjects, multiprocessing.cpu_count())
+```
 
 
