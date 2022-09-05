@@ -77,3 +77,5 @@ def Parallelize(data, f, num_cores=None):
 ```
 
 
+Similar to ```eigengame```, in Parallelize there is a main function ```Parallelize()``` and a helper function ```__processor_procedure``` which the main function calls.
+
