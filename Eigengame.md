@@ -39,4 +39,22 @@ def eigengame(data, n_components, epochs=100, learning_rate=0.1):
     return vectors
 ```
 
-eigengame(...) is the main function, while calc_penalties(...) is a helper function used by eigengame(...).
+eigengame() is the main function, while calc_penalties() is a helper function used by eigengame().
+In a nutshell, eigengame() takes in an array of data of the form (features x samples), then calculates and returns the eigenvectors of the covariance matrix of that data. The number of eigenvectors to calculate is specified by the n_components parameter.
+
+The first step is to initialize our eigenvectors:
+```python
+dim = data.shape[1]
+vectors = np.ones((dim, n_components))
+```
+They are initially set to vectors of all ones, but the algorithm will converge them to their correct values.
+We then step into a nested for loop. The outer layer goes through each of the eigenvectors, and the inner loop cycles through a set amount of iterations. With each iteration, the current eigenvector will move a bit closer to its correct value.
+
+```python
+for t in range(n_components):
+   for epoch in range(epochs):
+      ...
+      ...   
+```
+
+![](https://i.imgur.com/oz7YxwN.png)
