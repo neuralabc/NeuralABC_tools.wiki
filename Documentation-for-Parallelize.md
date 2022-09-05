@@ -107,6 +107,15 @@ Key (core index)           Value
 ...  
 99                       [495,496,497,498,499]  
 
-The idea is to assign each
+The idea is to partition the indices of the ```data``` array into equal  sub-arrays and assign a sub-array to each processor. Each processor will now be responsible for the items corresponding to the indices of its sub-array.
+
+The code is shown below:
+```python
+cores_to_use = num_cores - 1
+range_dict = {}
+for i in range(cores_to_use):
+    range_dict[i] = np.arange(i*int(num_subjects/(cores_to_use)), (i+1)*int(num_subjects/(cores_to_use)))
+range_dict[cores_to_use] = np.arange(num_subjects - num_subjects%cores_to_use, num_subjects)
+``
 
 
