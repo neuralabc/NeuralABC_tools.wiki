@@ -56,5 +56,9 @@ for t in range(n_components):
       ...
       ...   
 ```
-
-![](https://i.imgur.com/oz7YxwN.png)
+We calculate the ```rewards``` vector. This can be thought of as how well our estimated eigenvector passes for an actual eigenvector. We want to increase the reward i.e. increasing this vector's magnitude. 
+```python
+rewards = np.dot(data, vectors[:, t])
+```
+The following image shows where the analog of this line of code is written in the paper:
+![](https://i.imgur.com/lAJHer6.png)
