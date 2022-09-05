@@ -39,8 +39,8 @@ def eigengame(data, n_components, epochs=100, learning_rate=0.1):
     return vectors
 ```
 
-eigengame() is the main function, while calc_penalties() is a helper function used by eigengame().
-In a nutshell, eigengame() takes in an array of data of the form (features x samples), then calculates and returns the eigenvectors of the covariance matrix of that data. The number of eigenvectors to calculate is specified by the n_components parameter.
+```eigengame()``` is the main function, while ```calc_penalties()``` is a helper function used by ```eigengame()```.
+In a nutshell, ```eigengame()``` takes in an array of data of the form (features x samples), then calculates and returns the eigenvectors of the covariance matrix of that data. The number of eigenvectors to calculate is specified by the ```n_components``` parameter.
 
 The first step is to initialize our eigenvectors:
 ```python
@@ -62,3 +62,11 @@ rewards = np.dot(data, vectors[:, t])
 ```
 The following image shows where the analog of this line of code is written in the paper:
 ![](https://i.imgur.com/lAJHer6.png)
+
+Next we calculate the ```penalties``` vector. This measures how parallel the current eigenvector is with respect to every other eigenvector. The goal is to push every eigenvector to be orthogonal with every other eigenvector (we want to *reduce* the parallel-ness!). Hence we want the ```penalties``` vector to be as low as possible, ideally zero.
+
+In the code, this is where the helper function ```calc_penalties``` comes into play. We pass into the helper function our input data, the set of eigenvectors, and the index of the eigenvector which needs to have its parallel-ness with every other eigenvector calculated.
+```python
+penalties = calc_penalties(data, vectors, t)
+```
+
