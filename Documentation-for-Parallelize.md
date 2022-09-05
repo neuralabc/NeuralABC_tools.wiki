@@ -87,8 +87,9 @@ The main function ```Parallelize()``` takes three arguments, one of them optiona
 
 ```num_cores``` which is an optional parameter specifying how many cores to use. If none is specified, or if it exceeds the number of existing cores, the function defaults to min{number of cores on the machine, length of data}
 
+
 The first step is to determine how many cores to use if none was given:
-```
+```python
 num_subjects = len(data)
 if(num_cores == None): #If the number of cores in unspecified, get the maximum number of cores available
 num_cores = multiprocessing.cpu_count()
@@ -96,5 +97,16 @@ num_cores = multiprocessing.cpu_count()
 #The number of cores we use cannot exceed the number of subjects there are
 num_cores = min(num_cores, num_subjects, multiprocessing.cpu_count())
 ```
+
+Next is a more complex operation. We create a dictionary with processor core indices as keys, and arrays containing indices of items/subjects in the ```data``` parameter as values:
+
+Key (core index)           Value
+------------------------------------
+0                        [0,1,2,3,4]  
+1                        [5,6,7,8,9]  
+...  
+99                       [495,496,497,498,499]  
+
+The idea is to assign each
 
 
