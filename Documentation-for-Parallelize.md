@@ -80,6 +80,10 @@ def Parallelize(data, f, num_cores=None):
 Similar to ```eigengame```, in Parallelize there is a main function ```Parallelize()``` and a helper function ```__processor_procedure()``` which the main function calls.
 
 The main function ```Parallelize()``` takes three arguments, one of them optional:
+
 ```data``` which is an array (NumPy or otherwise; it is accepted as long as it can be iterated over) containing a list of items that we want to process,
+
 ```f``` which is a function that takes in a single item from ```data``` and returns a processed version of it. 
+
 ```num_cores``` which is an optional parameter specifying how many cores to use. If none is specified, or if it exceeds the number of existing cores, the function defaults the the maximum number of cores on the machine.
+
