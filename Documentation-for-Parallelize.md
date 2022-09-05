@@ -165,3 +165,17 @@ def __processor_procedure(processor_index, ranges, f):
 
     return __processed
 ```
+
+Once each processor finishes its batch of items/subjects, the returns of every processor are collected and stored in the ```__returns``` array. 
+Now, all we have to do is manipulate this array into a user-friendlier form:
+
+Once that is done, ```Parallelize()``` concludes.
+
+```python
+#Process the _returns dictionary into a NumPy array
+final_dict = {}
+for d in _returns:
+   final_dict = {**final_dict, **d}
+    
+return np.array(list(final_dict.values())).reshape(len(data),-1)
+```
