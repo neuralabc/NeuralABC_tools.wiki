@@ -85,5 +85,7 @@ The main function ```Parallelize()``` takes three arguments, one of them optiona
 
 ```f``` which is a function that takes in a single item from ```data``` and returns a processed version of it. 
 
-```num_cores``` which is an optional parameter specifying how many cores to use. If none is specified, or if it exceeds the number of existing cores, the function defaults the the maximum number of cores on the machine.
+```num_cores``` which is an optional parameter specifying how many cores to use. If none is specified, or if it exceeds the number of existing cores, the function defaults to max{number of cores on the machine, length of data}
+
+
 
