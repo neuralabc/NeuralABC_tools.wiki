@@ -116,6 +116,52 @@ range_dict = {}
 for i in range(cores_to_use):
     range_dict[i] = np.arange(i*int(num_subjects/(cores_to_use)), (i+1)*int(num_subjects/(cores_to_use)))
 range_dict[cores_to_use] = np.arange(num_subjects - num_subjects%cores_to_use, num_subjects)
-``
+```
 
+Next, we create an array called ```pass_data``` whose purpose is to hold the auxiliary data required by the helper function.
+```python
 
+pass_data = []
+    
+for core_index in range(num_cores):
+    pass_data.append((core_index, range_dict, f))
+```
+
+Next comes a trick. One problem that came up during testing was that the ```data``` array would often be too large to be copied efficiently in ```pass_data```. There was a workaround however. If we copied ```data``` into a global variable, it no longer needed to be passed, since global variables are accessible everywhere. Thus, I created a global variable with a random name, in the hope of it not interfering with any existing global variable.
+
+```python
+global __48162789682__
+__48162789682__ = data
+```
+
+Once that is done, we send each of our processor cores the data and our helper function which processes it.
+
+```python
+#Initialize a pool of workers. 
+with Pool(num_cores) as p:
+   _returns = p.starmap(__processor_procedure, pass_data)
+```
+Let's take a look at the helper function.
+
+```python
+def __processor_procedure(processor_index, ranges, f):
+  
+    '''
+    Reference the global variable defined in Parallelize(). This is a "hacky" trick to grab the input data without 
+    directly passing a copy of it to each function, which would waste time and resources
+    '''
+    global __48162789682__
+    data = __48162789682__
+    
+    #Create the dictionary of outputs
+    __processed = {}
+    
+    #If one passes the "processor_index" variable to the dictionary "ranges" as a key, the value received is an array
+    #of element indices that specify which elements in the data the function must process
+    for index in ranges[processor_index]:
+        #Process the data by running it through the f() function
+        _out = f(data[index])
+        __processed[index] = _out
+
+    return __processed
+```
