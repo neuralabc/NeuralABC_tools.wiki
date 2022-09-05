@@ -36,6 +36,7 @@ def eigengame(data, n_components, epochs=100, learning_rate=0.1):
             vectors[:, t] = vectors[:, t] + learning_rate * delta_v
             vectors[:, t] = vectors[:, t] / np.linalg.norm(vectors[:, t])
             
-    return vectors.
-
+    return vectors
 ```
+
+eigengame(...) is the main function, while calc_penalties(...) is a helper function used by eigengame(...).
